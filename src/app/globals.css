@@ -1,0 +1,482 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surfaces */
+  --canvas: 220 16% 97.5%;
+  --surface: 0 0% 100%;
+  --surface-2: 220 16% 96%;
+  --surface-3: 220 14% 92.5%;
+
+  /* Lines and text */
+  --line: 220 13% 90.5%;
+  --line-strong: 220 11% 81%;
+  --fg: 222 24% 11%;
+  --fg-muted: 220 9% 37%;
+  --fg-faint: 220 8% 50%;
+
+  /* Action */
+  --primary: 222 24% 12%;
+  --primary-fg: 0 0% 100%;
+  --ring: 217 91% 54%;
+
+  /* Status */
+  --success: 153 62% 29%;
+  --success-soft: 148 48% 93.5%;
+  --warning: 30 90% 35%;
+  --warning-soft: 42 92% 92%;
+  --danger: 0 66% 46%;
+  --danger-soft: 0 82% 96%;
+  --danger-fg: 0 0% 100%;
+  --info: 217 78% 46%;
+  --info-soft: 214 92% 95.5%;
+  --neutral: 220 9% 52%;
+  --neutral-soft: 220 14% 94.5%;
+
+  /* Overlay shadow colour */
+  --overlay: 222 30% 6%;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px 0 hsl(var(--overlay) / 0.04);
+  --shadow-overlay: 0 24px 48px -12px hsl(var(--overlay) / 0.28), 0 0 0 1px hsl(var(--line));
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Legacy aliases: kept so existing components compile until later phases */
+  --surface-elevated: var(--surface);
+  --surface-muted: var(--surface-2);
+  --surface-sunken: var(--surface-3);
+  --border: var(--line);
+  --border-subtle: var(--line);
+  --border-strong: var(--line-strong);
+  --text: var(--fg);
+  --text-secondary: var(--fg-muted);
+  --text-muted: var(--fg-muted);
+  --text-faint: var(--fg-faint);
+  --primary-hover: var(--primary);
+  --primary-foreground: var(--primary-fg);
+  --primary-subtle: var(--surface-2);
+  --success-bg: var(--success-soft);
+  --success-border: var(--line);
+  --warning-bg: var(--warning-soft);
+  --warning-border: var(--line);
+  --danger-bg: var(--danger-soft);
+  --danger-border: var(--line);
+  --info-bg: var(--info-soft);
+  --info-border: var(--line);
+  --shadow-sm: 0 1px 2px 0 hsl(var(--overlay) / 0.04);
+  --shadow-md: var(--shadow-overlay);
+  --shadow-lg: var(--shadow-overlay);
+  --shadow-xl: var(--shadow-overlay);
+  --background: var(--canvas);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--fg);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-fg);
+  --input: var(--line);
+  --radius: var(--radius-md);
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 225 16% 7.5%;
+  --surface: 225 14% 10.5%;
+  --surface-2: 225 12% 13.5%;
+  --surface-3: 225 11% 17%;
+
+  --line: 225 10% 17%;
+  --line-strong: 225 9% 25%;
+  --fg: 220 16% 94%;
+  --fg-muted: 220 10% 68%;
+  --fg-faint: 220 8% 53%;
+
+  --primary: 220 16% 95%;
+  --primary-fg: 225 16% 9%;
+  --ring: 217 91% 63%;
+
+  --success: 150 52% 52%;
+  --success-soft: 152 38% 13%;
+  --warning: 38 90% 60%;
+  --warning-soft: 36 55% 13%;
+  --danger: 0 78% 67%;
+  --danger-soft: 0 45% 15%;
+  --danger-fg: 0 0% 8%;
+  --info: 214 88% 68%;
+  --info-soft: 217 45% 16%;
+  --neutral: 220 8% 60%;
+  --neutral-soft: 225 10% 16%;
+
+  --overlay: 225 30% 2%;
+
+  --shadow-overlay: 0 24px 48px -12px hsl(var(--overlay) / 0.55), 0 0 0 1px hsl(var(--line));
+
+  color-scheme: dark;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: hsl(var(--canvas));
+  color: hsl(var(--fg));
+  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+}
+
+::selection {
+  background-color: hsl(var(--ring) / 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--border-strong));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@keyframes k-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes k-left { from { transform: translateX(24px); opacity: 0.4 } to { transform: none; opacity: 1 } }
+@keyframes k-up { from { transform: translateY(32px); opacity: 0.4 } to { transform: none; opacity: 1 } }
+@keyframes k-pop { from { transform: translateY(6px) scale(0.98); opacity: 0 } to { transform: none; opacity: 1 } }
+
+.anim-fade { animation: k-fade 0.16s ease-out; }
+.anim-left { animation: k-left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-up { animation: k-up 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-pop { animation: k-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade, .anim-left, .anim-up, .anim-pop { animation: none; }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: hsl(var(--line-strong)) transparent; }
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--radius-md);
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: var(--radius-md);
+}
+
+/* ------------------------------------------------------------------ */
+/* Marketing theme scoping                                             */
+/*                                                                    */
+/* The landing page has a fixed editorial design (light canvas with   */
+/* intentional dark sections), so it re-declares tokens at a wrapper  */
+/* level. This keeps the page stable even when a returning app user   */
+/* has `dark` on <html>. Values mirror :root / .dark above.           */
+/* ------------------------------------------------------------------ */
+
+.marketing-theme {
+  --canvas: 220 20% 96%;
+  --surface: 0 0% 100%;
+  --surface-2: 220 16% 95%;
+  --surface-3: 220 14% 93%;
+  --line: 220 12% 88%;
+  --line-strong: 220 12% 78%;
+  --fg: 222 32% 10%;
+  --fg-muted: 220 14% 34%;
+  /* Marketing-muted is slightly darker than the app token to keep small
+     labels >=4.5:1 on canvas/muted surfaces (WCAG AA). */
+  --fg-faint: 220 10% 42%;
+  --primary: 222 72% 36%;
+  --primary-fg: 0 0% 100%;
+  --ring: 222 72% 36%;
+  --success: 152 40% 32%;
+  --success-soft: 152 40% 95%;
+  /* Warning darkened for AA contrast on warning-soft at small badge sizes. */
+  --warning: 32 70% 32%;
+  --warning-soft: 38 85% 95%;
+  --danger: 356 60% 44%;
+  --danger-soft: 356 65% 96%;
+  --info: 214 65% 42%;
+  --info-soft: 214 70% 95%;
+  --neutral: 220 10% 46%;
+  --neutral-soft: 220 16% 95%;
+  --surface-elevated: 0 0% 100%;
+  --surface-muted: 220 16% 95%;
+  --surface-sunken: 220 14% 93%;
+  --border: 220 12% 88%;
+  --border-subtle: 220 14% 92%;
+  --border-strong: 220 12% 78%;
+  --text: 222 32% 10%;
+  --text-secondary: 220 14% 34%;
+  --text-muted: 220 10% 42%;
+  --text-faint: 220 10% 58%;
+  --primary-hover: 222 72% 30%;
+  --primary-foreground: 0 0% 100%;
+  --primary-subtle: 222 70% 96%;
+  --success-bg: 152 40% 95%;
+  --success-border: 152 35% 85%;
+  --warning-bg: 38 85% 95%;
+  --warning-border: 38 70% 85%;
+  --danger-bg: 356 65% 96%;
+  --danger-border: 356 50% 88%;
+  --info-bg: 214 70% 95%;
+  --info-border: 214 55% 85%;
+  color-scheme: light;
+}
+
+.marketing-theme .theme-dark {
+  --canvas: 220 18% 8%;
+  --surface: 220 16% 12%;
+  --surface-2: 220 14% 14%;
+  --surface-3: 220 16% 16%;
+  --line: 220 12% 22%;
+  --line-strong: 220 12% 32%;
+  --fg: 220 16% 96%;
+  --fg-muted: 220 12% 74%;
+  --fg-faint: 220 10% 60%;
+  --primary: 222 72% 56%;
+  --primary-fg: 220 18% 8%;
+  --ring: 222 72% 56%;
+  --success: 152 45% 42%;
+  --success-soft: 152 35% 16%;
+  --warning: 32 75% 48%;
+  --warning-soft: 38 70% 16%;
+  --danger: 356 65% 54%;
+  --danger-soft: 356 55% 16%;
+  --info: 214 70% 52%;
+  --info-soft: 214 60% 16%;
+  --neutral: 220 10% 60%;
+  --neutral-soft: 220 14% 16%;
+  --surface-elevated: 220 14% 16%;
+  --surface-muted: 220 14% 14%;
+  --surface-sunken: 220 16% 10%;
+  --border: 220 12% 22%;
+  --border-subtle: 220 14% 18%;
+  --border-strong: 220 12% 32%;
+  --text: 220 16% 96%;
+  --text-secondary: 220 12% 74%;
+  --text-muted: 220 10% 60%;
+  --text-faint: 220 10% 44%;
+  --primary-hover: 222 72% 62%;
+  --primary-foreground: 220 18% 8%;
+  --primary-subtle: 222 70% 16%;
+  --success-bg: 152 35% 16%;
+  --success-border: 152 30% 28%;
+  --warning-bg: 38 70% 16%;
+  --warning-border: 38 60% 28%;
+  --danger-bg: 356 55% 16%;
+  --danger-border: 356 45% 28%;
+  --info-bg: 214 60% 16%;
+  --info-border: 214 50% 28%;
+  color-scheme: dark;
+}
+
+/* Marketing type scale — display sizes for editorial moments. */
+.font-display {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Hairline grid texture for dark sections — quiet, technical. */
+.theme-dark-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--border-subtle)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border-subtle)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 75%);
+}
+
+/* Soft top glow for the hero canvas. */
+.hero-glow {
+  background:
+    radial-gradient(52rem 26rem at 50% -8%, hsl(var(--primary) / 0.07), transparent 65%),
+    radial-gradient(38rem 20rem at 82% 12%, hsl(214 80% 52% / 0.05), transparent 70%);
+}
+
+/* Hero product canvas entrance — pure CSS so the LCP element paints
+   before hydration. `both` holds the hidden state through the delay. */
+@keyframes hero-frame-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-frame-enter {
+  animation: hero-frame-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+/* Hero + nav entrance sequence — pure CSS: no hydration dependency,
+   identical timing to the previous Motion choreography. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-line-reveal {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-eyebrow { animation: hero-rise-sm 0.4s var(--ease-out) 0.15s both; }
+.hero-enter-line-1 { animation: hero-line-reveal 0.85s var(--ease-out) 0.25s both; }
+.hero-enter-line-2 { animation: hero-line-reveal 0.85s var(--ease-out) 0.37s both; }
+.hero-enter-sub { animation: hero-rise 0.65s var(--ease-out) 0.52s both; }
+.hero-enter-cta { animation: hero-rise 0.65s var(--ease-out) 0.64s both; }
+.hero-enter-note { animation: hero-rise-sm 0.65s var(--ease-out) 0.74s both; }
+.nav-enter { animation: nav-drop 0.65s var(--ease-out) 0.1s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame-enter,
+  .hero-enter-eyebrow,
+  .hero-enter-line-1,
+  .hero-enter-line-2,
+  .hero-enter-sub,
+  .hero-enter-cta,
+  .hero-enter-note,
+  .nav-enter {
+    animation: none;
+  }
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-x 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* Fine dotted texture for the light canvas — barely-there depth. */
+.dot-texture {
+  background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, black 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 40%, black 10%, transparent 70%);
+}

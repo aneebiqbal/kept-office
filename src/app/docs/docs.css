@@ -1,0 +1,506 @@
+/* ------------------------------------------------------------------ */
+/* KEPT documentation site                                              */
+/*                                                                       */
+/* Scoped styles for the /docs route. Everything is expressed with the  */
+/* same design tokens as the rest of the application so the docs pick    */
+/* up light and dark mode automatically.                                 */
+/* ------------------------------------------------------------------ */
+
+.docs-root {
+  --docs-link: hsl(var(--info));
+  --docs-code-bg: hsl(var(--surface-2));
+  --docs-border: hsl(var(--line));
+}
+
+.dark .docs-root {
+  --docs-link: hsl(var(--info));
+}
+
+/* Prose ---------------------------------------------------------------- */
+
+.docs-prose {
+  color: hsl(var(--fg-muted));
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.docs-prose > * + * {
+  margin-top: 1.05rem;
+}
+
+.docs-prose h1 {
+  color: hsl(var(--fg));
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 0.65rem;
+}
+
+.docs-prose h2 {
+  color: hsl(var(--fg));
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-top: 2.5rem;
+  padding-top: 0.35rem;
+  scroll-margin-top: 6rem;
+}
+
+.docs-prose h3 {
+  color: hsl(var(--fg));
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin-top: 1.9rem;
+  scroll-margin-top: 6rem;
+}
+
+.docs-prose h4 {
+  color: hsl(var(--fg));
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.docs-prose p {
+  margin-top: 1.05rem;
+}
+
+.docs-prose > p:first-child {
+  margin-top: 0;
+}
+
+.docs-prose p.docs-lead {
+  color: hsl(var(--fg-muted));
+  font-size: 16.5px;
+  line-height: 1.7;
+}
+
+.docs-prose strong {
+  color: hsl(var(--fg));
+  font-weight: 600;
+}
+
+.docs-prose em {
+  font-style: italic;
+}
+
+.docs-prose a {
+  color: var(--docs-link);
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--info) / 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.docs-prose a:hover {
+  text-decoration-color: hsl(var(--info) / 0.9);
+}
+
+.docs-prose ul,
+.docs-prose ol {
+  margin-top: 1.05rem;
+  padding-left: 1.35rem;
+}
+
+.docs-prose ul {
+  list-style: disc;
+}
+
+.docs-prose ol {
+  list-style: decimal;
+}
+
+.docs-prose li {
+  margin-top: 0.45rem;
+  padding-left: 0.2rem;
+}
+
+.docs-prose li::marker {
+  color: hsl(var(--fg-faint));
+}
+
+.docs-prose li > ul,
+.docs-prose li > ol {
+  margin-top: 0.45rem;
+}
+
+.docs-prose li > p {
+  margin-top: 0;
+}
+
+.docs-prose hr {
+  border: 0;
+  border-top: 1px solid var(--docs-border);
+  margin: 2.25rem 0;
+}
+
+.docs-prose code {
+  background: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--line) / 0.7);
+  border-radius: 5px;
+  color: hsl(var(--fg));
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.855em;
+  padding: 0.12em 0.36em;
+  white-space: nowrap;
+}
+
+.docs-prose blockquote:not(.docs-callout) {
+  border-left: 2px solid hsl(var(--line-strong));
+  color: hsl(var(--fg-muted));
+  margin: 1.35rem 0;
+  padding: 0.15rem 0 0.15rem 1.05rem;
+}
+
+.docs-prose blockquote:not(.docs-callout) p {
+  margin-top: 0.5rem;
+}
+
+/* Heading anchors -------------------------------------------------------- */
+
+.docs-anchor {
+  align-items: center;
+  color: hsl(var(--fg-faint));
+  display: inline-flex;
+  font-weight: 400;
+  margin-left: 0.4rem;
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  vertical-align: middle;
+}
+
+.docs-prose h2:hover .docs-anchor,
+.docs-prose h3:hover .docs-anchor,
+.docs-prose h4:hover .docs-anchor,
+.docs-anchor:focus-visible {
+  opacity: 1;
+}
+
+.docs-anchor:hover {
+  color: hsl(var(--fg));
+}
+
+/* Callouts --------------------------------------------------------------- */
+
+.docs-callout {
+  border-radius: 10px;
+  border: 1px solid;
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.35rem 0;
+  padding: 0.95rem 1.05rem;
+}
+
+.docs-callout p {
+  margin-top: 0.35rem;
+}
+
+.docs-callout p:first-child {
+  margin-top: 0;
+}
+
+.docs-callout .docs-callout-label {
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.docs-callout .docs-callout-icon {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.docs-callout-note {
+  background: hsl(var(--info-soft) / 0.55);
+  border-color: hsl(var(--info) / 0.22);
+  color: hsl(var(--fg-muted));
+}
+
+.docs-callout-note .docs-callout-icon,
+.docs-callout-note .docs-callout-label {
+  color: hsl(var(--info));
+}
+
+.docs-callout-tip {
+  background: hsl(var(--success-soft) / 0.55);
+  border-color: hsl(var(--success) / 0.22);
+  color: hsl(var(--fg-muted));
+}
+
+.docs-callout-tip .docs-callout-icon,
+.docs-callout-tip .docs-callout-label {
+  color: hsl(var(--success));
+}
+
+.docs-callout-warning {
+  background: hsl(var(--warning-soft) / 0.6);
+  border-color: hsl(var(--warning) / 0.25);
+  color: hsl(var(--fg-muted));
+}
+
+.docs-callout-warning .docs-callout-icon,
+.docs-callout-warning .docs-callout-label {
+  color: hsl(var(--warning));
+}
+
+/* Code blocks ------------------------------------------------------------ */
+
+.docs-code {
+  background: var(--docs-code-bg);
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  margin: 1.35rem 0;
+  overflow: hidden;
+}
+
+.docs-code-header {
+  align-items: center;
+  border-bottom: 1px solid var(--docs-border);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+}
+
+.docs-code-lang {
+  color: hsl(var(--fg-faint));
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.docs-code pre {
+  color: hsl(var(--fg));
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-x: auto;
+  padding: 0.9rem 0.95rem;
+  tab-size: 2;
+}
+
+.docs-code pre code {
+  background: none;
+  border: 0;
+  font-size: inherit;
+  padding: 0;
+  white-space: pre;
+}
+
+/* Tables ----------------------------------------------------------------- */
+
+.docs-table-wrap {
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  margin: 1.35rem 0;
+  overflow-x: auto;
+}
+
+.docs-table {
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.6;
+  width: 100%;
+}
+
+.docs-table th {
+  background: hsl(var(--surface-2));
+  color: hsl(var(--fg));
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.docs-table td {
+  border-top: 1px solid var(--docs-border);
+  color: hsl(var(--fg-muted));
+  padding: 0.6rem 0.85rem;
+  vertical-align: top;
+}
+
+.docs-table tbody tr:hover td {
+  background: hsl(var(--surface-2) / 0.45);
+}
+
+.docs-table code {
+  white-space: nowrap;
+}
+
+/* Sidebar ---------------------------------------------------------------- */
+
+.docs-nav-group + .docs-nav-group {
+  margin-top: 1.5rem;
+}
+
+.docs-nav-title {
+  color: hsl(var(--fg-faint));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+  padding-left: 0.6rem;
+  text-transform: uppercase;
+}
+
+.docs-nav-link {
+  border-radius: 7px;
+  color: hsl(var(--fg-muted));
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.35;
+  padding: 0.34rem 0.6rem;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.docs-nav-link:hover {
+  background: hsl(var(--surface-2));
+  color: hsl(var(--fg));
+}
+
+.docs-nav-link[data-active="true"] {
+  background: hsl(var(--surface-3));
+  color: hsl(var(--fg));
+  font-weight: 600;
+}
+
+/* Table of contents ------------------------------------------------------ */
+
+.docs-toc-link {
+  border-left: 1px solid hsl(var(--line));
+  color: hsl(var(--fg-muted));
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 0.28rem 0 0.28rem 0.75rem;
+  text-decoration: none;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.docs-toc-link:hover {
+  color: hsl(var(--fg));
+}
+
+.docs-toc-link[data-active="true"] {
+  border-left-color: hsl(var(--ring));
+  color: hsl(var(--fg));
+  font-weight: 600;
+}
+
+.docs-toc-link[data-level="3"] {
+  padding-left: 1.5rem;
+}
+
+/* Pager ------------------------------------------------------------------ */
+
+.docs-pager-link {
+  border: 1px solid hsl(var(--line));
+  border-radius: 10px;
+  display: block;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.docs-pager-link:hover {
+  background: hsl(var(--surface-2));
+  border-color: hsl(var(--line-strong));
+}
+
+.docs-pager-label {
+  color: hsl(var(--fg-faint));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.docs-pager-title {
+  color: hsl(var(--fg));
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.docs-pager-description {
+  color: hsl(var(--fg-muted));
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 0.25rem;
+}
+
+/* Search ----------------------------------------------------------------- */
+
+.docs-search-results {
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--line));
+  border-radius: 10px;
+  box-shadow: var(--shadow-overlay);
+  left: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+}
+
+.docs-search-result {
+  border-bottom: 1px solid hsl(var(--line) / 0.7);
+  display: block;
+  padding: 0.6rem 0.8rem;
+  text-decoration: none;
+}
+
+.docs-search-result:last-child {
+  border-bottom: 0;
+}
+
+.docs-search-result:hover,
+.docs-search-result[data-active="true"] {
+  background: hsl(var(--surface-2));
+}
+
+.docs-search-result-title {
+  color: hsl(var(--fg));
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.docs-search-result-heading {
+  color: hsl(var(--fg-muted));
+  font-size: 12.5px;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-search-empty {
+  color: hsl(var(--fg-faint));
+  font-size: 13px;
+  padding: 0.9rem 0.8rem;
+}
+
+/* Mobile ----------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .docs-prose h1 {
+    font-size: 27px;
+  }
+
+  .docs-prose h2 {
+    font-size: 19px;
+  }
+}

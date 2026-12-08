@@ -1,0 +1,155 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: "class",
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      fontSize: {
+        xs: ["12px", { lineHeight: "18px", letterSpacing: "0.01em" }],
+        sm: ["13.5px", { lineHeight: "20px", letterSpacing: "0.005em" }],
+        base: ["15px", { lineHeight: "24px", letterSpacing: "-0.005em" }],
+        md: ["16px", { lineHeight: "26px", letterSpacing: "-0.01em" }],
+        lg: ["18px", { lineHeight: "28px", letterSpacing: "-0.01em" }],
+        xl: ["22px", { lineHeight: "30px", letterSpacing: "-0.015em" }],
+        "2xl": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em" }],
+        "3xl": ["36px", { lineHeight: "42px", letterSpacing: "-0.025em" }],
+        "4xl": ["44px", { lineHeight: "50px", letterSpacing: "-0.03em" }],
+        "5xl": ["56px", { lineHeight: "60px", letterSpacing: "-0.035em" }],
+        "6xl": ["68px", { lineHeight: "72px", letterSpacing: "-0.035em" }],
+      },
+      colors: {
+        canvas: "hsl(var(--canvas) / <alpha-value>)",
+        surface: {
+          DEFAULT: "hsl(var(--surface) / <alpha-value>)",
+          2: "hsl(var(--surface-2) / <alpha-value>)",
+          3: "hsl(var(--surface-3) / <alpha-value>)",
+          elevated: "hsl(var(--surface) / <alpha-value>)",
+          muted: "hsl(var(--surface-2) / <alpha-value>)",
+          sunken: "hsl(var(--surface-3) / <alpha-value>)",
+        },
+        line: {
+          DEFAULT: "hsl(var(--line) / <alpha-value>)",
+          strong: "hsl(var(--line-strong) / <alpha-value>)",
+        },
+        border: {
+          DEFAULT: "hsl(var(--line) / <alpha-value>)",
+          subtle: "hsl(var(--line) / <alpha-value>)",
+          strong: "hsl(var(--line-strong) / <alpha-value>)",
+        },
+        fg: {
+          DEFAULT: "hsl(var(--fg) / <alpha-value>)",
+          muted: "hsl(var(--fg-muted) / <alpha-value>)",
+          faint: "hsl(var(--fg-faint) / <alpha-value>)",
+        },
+        text: {
+          DEFAULT: "hsl(var(--fg) / <alpha-value>)",
+          secondary: "hsl(var(--fg-muted) / <alpha-value>)",
+          muted: "hsl(var(--fg-muted) / <alpha-value>)",
+          faint: "hsl(var(--fg-faint) / <alpha-value>)",
+        },
+        primary: {
+          DEFAULT: "hsl(var(--primary) / <alpha-value>)",
+          fg: "hsl(var(--primary-fg) / <alpha-value>)",
+          foreground: "hsl(var(--primary-fg) / <alpha-value>)",
+          hover: "hsl(var(--primary) / <alpha-value>)",
+          subtle: "hsl(var(--surface-2) / <alpha-value>)",
+        },
+        ring: "hsl(var(--ring) / <alpha-value>)",
+        success: {
+          DEFAULT: "hsl(var(--success) / <alpha-value>)",
+          soft: "hsl(var(--success-soft) / <alpha-value>)",
+          bg: "hsl(var(--success-soft) / <alpha-value>)",
+          border: "hsl(var(--line) / <alpha-value>)",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning) / <alpha-value>)",
+          soft: "hsl(var(--warning-soft) / <alpha-value>)",
+          bg: "hsl(var(--warning-soft) / <alpha-value>)",
+          border: "hsl(var(--line) / <alpha-value>)",
+        },
+        danger: {
+          DEFAULT: "hsl(var(--danger) / <alpha-value>)",
+          soft: "hsl(var(--danger-soft) / <alpha-value>)",
+          fg: "hsl(var(--danger-fg) / <alpha-value>)",
+          bg: "hsl(var(--danger-soft) / <alpha-value>)",
+          border: "hsl(var(--line) / <alpha-value>)",
+        },
+        info: {
+          DEFAULT: "hsl(var(--info) / <alpha-value>)",
+          soft: "hsl(var(--info-soft) / <alpha-value>)",
+          bg: "hsl(var(--info-soft) / <alpha-value>)",
+          border: "hsl(var(--line) / <alpha-value>)",
+        },
+        neutral: {
+          DEFAULT: "hsl(var(--neutral) / <alpha-value>)",
+          soft: "hsl(var(--neutral-soft) / <alpha-value>)",
+        },
+        overlay: "hsl(var(--overlay) / <alpha-value>)",
+      },
+      borderRadius: {
+        sm: "var(--radius-sm)",
+        md: "var(--radius-md)",
+        lg: "var(--radius-lg)",
+        xl: "var(--radius-xl)",
+      },
+      boxShadow: {
+        none: "none",
+        xs: "var(--shadow-card)",
+        sm: "var(--shadow-card)",
+        DEFAULT: "var(--shadow-card)",
+        md: "var(--shadow-card)",
+        lg: "var(--shadow-overlay)",
+        xl: "var(--shadow-overlay)",
+        "2xl": "var(--shadow-overlay)",
+        card: "var(--shadow-card)",
+        overlay: "var(--shadow-overlay)",
+        "card-hover": "var(--shadow-card)",
+        dropdown: "var(--shadow-overlay)",
+        modal: "var(--shadow-overlay)",
+        toaster: "var(--shadow-overlay)",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.16, 1, 0.3, 1)",
+        "in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+      },
+      keyframes: {
+        "fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slide-down": {
+          from: { opacity: "0", transform: "translateY(-8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "scale-in": {
+          from: { opacity: "0", transform: "scale(0.96)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+      },
+      animation: {
+        "fade-in": "fade-in 0.2s ease-out",
+        "slide-up": "slide-up 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        "slide-down": "slide-down 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+        "scale-in": "scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        shimmer: "shimmer 2s linear infinite",
+      },
+    },
+  },
+  plugins: [],
+};

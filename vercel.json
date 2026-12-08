@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/execution/escalation-evaluate",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/cron/github-sync",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

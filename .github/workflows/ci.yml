@@ -1,0 +1,60 @@
+name: PR checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_DATA_MODE: mock
+      AUTH_PROVIDER: mock
+      NEXT_PUBLIC_AUTH_PROVIDER: mock
+      AI_MOCK_MODE: "true"
+      BILLING_PROVIDER: mock
+      BILLING_BASE_URL: http://localhost:3000
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: ""
+      DATABASE_URL_APP: ""
+      DATABASE_URL_OWNER: ""
+      DATABASE_URL_UNPOOLED: ""
+      NEON_AUTH_BASE_URL: ""
+      NEXT_PUBLIC_NEON_AUTH_BASE_URL: ""
+      STRIPE_SECRET_KEY: ""
+      STRIPE_WEBHOOK_SECRET: ""
+      STRIPE_PRICE_STARTER: ""
+      STRIPE_PRICE_GROWTH: ""
+      STRIPE_PRICE_SCALE: ""
+      STRIPE_PORTAL_CONFIGURATION: ""
+      ALLOW_DEV_DB: "0"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - name: Install locked dependencies without lifecycle scripts
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Lint
+        run: pnpm lint
+      - name: Unit and embedded database tests
+        run: pnpm test
+      - name: Production build with mock providers
+        run: pnpm build
+      - name: Type check generated routes and application
+        run: pnpm typecheck

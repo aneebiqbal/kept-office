@@ -1,0 +1,52 @@
+{
+  "title": "KEPT Documentation",
+  "description": "User documentation for KEPT, the execution operating system for software teams.",
+  "landing": "index",
+  "groups": [
+    {
+      "title": "Overview",
+      "items": [
+        { "title": "What is KEPT?", "href": "index" },
+        { "title": "Getting Started", "href": "getting-started" },
+        { "title": "Admin Setup", "href": "admin-setup" }
+      ]
+    },
+    {
+      "title": "Using KEPT",
+      "items": [
+        { "title": "Daily Workflow", "href": "daily-workflow" },
+        { "title": "Projects", "href": "projects" },
+        { "title": "Tasks & Daily Updates", "href": "tasks" },
+        { "title": "Weekly Plan", "href": "weekly-plan" },
+        { "title": "Inbox", "href": "inbox" },
+        { "title": "People", "href": "people" }
+      ]
+    },
+    {
+      "title": "Delivery",
+      "items": [
+        { "title": "Importing a Project", "href": "imports" },
+        { "title": "Project Knowledge", "href": "knowledge" },
+        { "title": "Client Communication", "href": "client-communication" },
+        { "title": "Commitments & Blockers", "href": "commitments-blockers" },
+        { "title": "QA", "href": "qa" },
+        { "title": "Integrations", "href": "integrations" }
+      ]
+    },
+    {
+      "title": "Visibility",
+      "items": [
+        { "title": "Oversight & Escalations", "href": "oversight" },
+        { "title": "Reporting", "href": "reporting" }
+      ]
+    },
+    {
+      "title": "Reference",
+      "items": [
+        { "title": "Trust & Privacy", "href": "trust" },
+        { "title": "FAQ & Troubleshooting", "href": "faq" },
+        { "title": "Developer Guide", "href": "developer-guide" }
+      ]
+    }
+  ]
+}
